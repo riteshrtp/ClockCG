@@ -6,7 +6,7 @@
 #include <sys/timeb.h>
 #include <stdlib.h>
 #include <string.h>
-#define M_PI 3.14
+#define M_PI 3.14159265358979323846
 
 int about_int=0;								//define glu object
 int s=0;										//for bacground color array calculation
