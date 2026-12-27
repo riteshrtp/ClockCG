@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.16)
+project(ClockCG VERSION 2.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+option(CLOCKCG_BUILD_APP "Build the OpenGL application" ON)
+
+add_library(clock_core STATIC src/clock_core.cpp)
+target_include_directories(clock_core PUBLIC src)
+if(MSVC)
+  target_compile_options(clock_core PRIVATE /W4)
+else()
+  target_compile_options(clock_core PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+if(CLOCKCG_BUILD_APP)
+  set(OpenGL_GL_PREFERENCE GLVND)
+  find_package(OpenGL REQUIRED)
+  find_package(GLUT REQUIRED)
+  add_executable(clockcg src/main.cpp)
+  target_link_libraries(clockcg PRIVATE clock_core GLUT::GLUT OpenGL::GL)
+  if(APPLE)
+    target_compile_definitions(clockcg PRIVATE GL_SILENCE_DEPRECATION)
+  endif()
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(clock_tests tests/test_clock_core.cpp)
+  target_link_libraries(clock_tests PRIVATE clock_core)
+  add_test(NAME clock_core COMMAND clock_tests)
+endif()

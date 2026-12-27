@@ -1,29 +1,50 @@
 # ClockCG
 
-A small Windows desktop clock simulation using OpenGL and GLUT. The hands follow the computer's local time.
+An analog and digital desktop clock drawn with OpenGL. It began as a college computer graphics project and was rebuilt as a portable C++17 app.
 
-## Build and run
+![ClockCG](docs/screenshot.png)
 
-This repository contains a legacy Visual C++ solution (`clock final.sln`) created with Visual Studio 2010-era project settings.
+## Features
 
-1. On Windows, install Visual Studio with the **Desktop development with C++** workload.
-2. Install a GLUT implementation such as FreeGLUT and configure the project to find its headers and libraries. The project includes `<GL/glut.h>`; the required GLUT files are not bundled here.
-3. Open `clock final.sln` in Visual Studio. If using a newer Visual Studio release, retarget the project when prompted.
-4. Select the **Win32** platform and a **Debug** or **Release** configuration, then build and run.
+- Analog face with smooth or ticking second hand, plus digital time and date
+- Stopwatch, countdown timer and daily alarm
+- Time zones (fixed UTC offsets), 12 or 24 hour display
+- Four colour themes, resizable window
 
-The checked-in Visual Studio project is the supported build path. It has not been validated with a current compiler.
+## Build
 
-## Controls
+Requires CMake 3.16+, a C++17 compiler and (Free)GLUT.
 
-- **Right-click:** open the menu to choose a background color or quit.
-- **Left-click:** cycle forward through background colors.
-- **Middle-click:** reset the background to black.
-- **Period (.):** cycle forward through background colors.
-- **Comma (,):** cycle backward through background colors.
-- **Esc:** quit.
+| System | Install the libraries |
+|---|---|
+| Ubuntu / Debian | `sudo apt install build-essential cmake freeglut3-dev` |
+| macOS | `brew install cmake` (GLUT ships with the OS) |
+| Windows | `vcpkg install freeglut`, then pass the vcpkg toolchain file to CMake |
 
-## Project files
+```sh
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/clockcg
+```
 
-- `clock final/clock final.cpp` contains the clock rendering, timer, and input handlers.
-- `clock final/clock final.vcxproj` and `clock final.sln` are the Visual Studio project and solution.
-- `clock final/stdafx.h` and `clock final/stdafx.cpp` support the project's precompiled header.
+## Use
+
+| Key | Action |
+|---|---|
+| `S` / `R` | Start or pause, reset the stopwatch |
+| `1` / `5` | Start a 1 or 5 minute timer |
+| `0` | Cancel timer and alarm |
+| `Z` | Next time zone |
+| `F` | 12 or 24 hour |
+| `M` | Smooth or ticking seconds |
+| `T`, left click | Next theme |
+| `H` | Help |
+| Right click | Menu |
+| `Esc` | Quit |
+
+Options: `--alarm HH:MM`, `--timer SECONDS`, `--24h`, `--theme 0-3`.
+
+The alarm and timer flash the window and send the terminal bell while the app is running.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [CHANGELOG.md](CHANGELOG.md).
